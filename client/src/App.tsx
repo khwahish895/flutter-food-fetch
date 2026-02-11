@@ -3,16 +3,32 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { Navigation } from "@/components/Navigation";
+import { AnimatePresence, motion } from "framer-motion";
+
+// Pages
+import Home from "@/pages/Home";
+import RestaurantDetail from "@/pages/RestaurantDetail";
+import Cart from "@/pages/Cart";
+import Orders from "@/pages/Orders";
+import Profile from "@/pages/Profile";
 import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
-    <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
-      <Route component={NotFound} />
-    </Switch>
+    <div className="bg-background min-h-screen flex flex-col font-sans">
+      <Navigation />
+      <main className="flex-1 w-full">
+        <Switch>
+          <Route path="/" component={Home} />
+          <Route path="/restaurant/:id" component={RestaurantDetail} />
+          <Route path="/cart" component={Cart} />
+          <Route path="/orders" component={Orders} />
+          <Route path="/profile" component={Profile} />
+          <Route component={NotFound} />
+        </Switch>
+      </main>
+    </div>
   );
 }
 
